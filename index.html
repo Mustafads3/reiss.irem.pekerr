@@ -1,0 +1,315 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Minnoş Hanımefendi 💖</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e7,#ffeef5,#fff8dc);
+padding:20px;
+overflow:hidden;
+}
+
+.container{
+width:100%;
+max-width:700px;
+text-align:center;
+}
+
+h1{
+color:#ff4f88;
+margin-bottom:20px;
+font-size:2rem;
+}
+
+.question{
+font-size:1.2rem;
+font-weight:bold;
+color:#444;
+margin-bottom:30px;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+position:relative;
+}
+
+button{
+border:none;
+padding:12px 16px;
+border-radius:30px;
+font-size:0.95rem;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+#yes{
+background:#ff69b4;
+color:white;
+}
+
+#no{
+background:white;
+color:#ff4f88;
+position:relative;
+transition:.15s;
+}
+
+.transition{
+display:none;
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#ff69b4,#ffb6c1,#ffd6e7);
+justify-content:center;
+align-items:center;
+font-size:4rem;
+z-index:999;
+color:white;
+}
+
+.message{
+display:none;
+max-width:800px;
+text-align:center;
+}
+
+.hearts{
+font-size:2rem;
+margin-bottom:20px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.15);
+}
+}
+
+#typing{
+white-space:pre-wrap;
+line-height:1.9;
+font-size:1.05rem;
+color:#444;
+}
+
+#countdown{
+margin-top:25px;
+color:#ff4f88;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container" id="main">
+
+<h1>🌸 Minik Bir Sorum Var 🌸</h1>
+
+<div class="question">
+Dünyanın 8. harikası olarak 1.57 boyundaki Minnoş Hanımefendi siz misiniz? 🥰💖
+</div>
+
+<div class="buttons">
+
+<button id="yes">
+🥰 Evet Benim
+</button>
+
+<button id="no">
+🙈 Hayır Ben O Kadar Da Abartılacak Güzellikte Değilim
+</button>
+
+</div>
+
+</div>
+
+<div id="transition" class="transition">
+✨💖✨
+</div>
+
+<div id="message" class="message">
+
+<div class="hearts">
+💖 🌸 🥰 🌷 ✨
+</div>
+
+<h2 style="color:#ff4f88;margin-bottom:20px;">
+Minnoş Hanımefendiye Mesaj 💌
+</h2>
+
+<p id="typing"></p>
+
+<h2 id="countdown"></h2>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("no");
+
+const texts = [
+"🙈 Emin misin?",
+"😅 Yakalayamazsın",
+"😂 Bir daha dene",
+"🥷 Çok yaklaştın",
+"💨 Kaçtım"
+];
+
+function moveButton(e){
+
+e.preventDefault();
+
+const x = (Math.random()*60)-30;
+const y = (Math.random()*30)-15;
+
+noBtn.style.transform =
+`translate(${x}px,${y}px)`;
+
+noBtn.innerText =
+texts[Math.floor(Math.random()*texts.length)];
+}
+
+noBtn.addEventListener("mouseenter",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+noBtn.addEventListener("click",moveButton);
+
+const text = `
+Daha seni tanımıyorum, kim olduğundan bile bir fikrim yok.
+
+Hayat hikâyeni bilmiyorum.
+
+Ama paylaşımlarına dikkat ettim ki yüzün gülüyor olsa da gözlerin biraz soluk ve cansız bakıyor.
+
+Geçmişten ne yaşadığını da bilemem.
+
+Ama moralin her bozuk olduğunda şunu unutmamanı istiyorum;
+
+Güzelliğin ile övünmelisin. 🌸
+
+Çünkü güzelliğini tarif edecek olursak yeni doğmuş bir bebeğin ilk gülümsemesine şahit olmak kadar eşsiz bir güzelliğin var. 💖
+
+Üzüntün boyun kadar kısa,
+
+Neşen güzelliğin kadar sonsuz olsun. ✨
+
+Benden buraya kadar...
+
+Bunları yapana kadar canım çıktı. 😂
+
+Elimden gelen buydu.
+
+Umarım beğenmişsindir. 
+`;
+
+function typeWriter(){
+
+let i = 0;
+
+const target =
+document.getElementById("typing");
+
+const timer = setInterval(()=>{
+
+target.innerHTML += text.charAt(i);
+
+i++;
+
+if(i >= text.length){
+
+clearInterval(timer);
+
+startCountdown();
+
+}
+
+},35);
+
+}
+
+function startCountdown(){
+
+let time = 20;
+
+const countdown =
+document.getElementById("countdown");
+
+countdown.innerHTML =
+`🎵 Sürpriz videoya ${time} saniye kaldı...`;
+
+const timer = setInterval(()=>{
+
+time--;
+
+countdown.innerHTML =
+`🎵 Sürpriz videoya ${time} saniye kaldı...`;
+
+if(time <= 0){
+
+clearInterval(timer);
+
+window.location.href =
+"https://www.tiktok.com/@ilmi_havas/video/7150757062501338370?q=recep%20ivedik%20dans&t=1782285709635";
+
+}
+
+},1000);
+
+}
+
+document.getElementById("yes")
+.addEventListener("click",()=>{
+
+document.getElementById("main")
+.style.display="none";
+
+document.getElementById("transition")
+.style.display="flex";
+
+confetti({
+particleCount:300,
+spread:180
+});
+
+setTimeout(()=>{
+
+document.getElementById("transition")
+.style.display="none";
+
+document.getElementById("message")
+.style.display="block";
+
+document.body.style.overflow="auto";
+
+typeWriter();
+
+},2500);
+
+});
+
+</script>
+
+</body>
+</html>
+```
